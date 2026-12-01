@@ -1,0 +1,16 @@
+# PROD Gearset pipelines - used when ENVIRONMENT=prod (uploads to the prod bucket)
+# One line per Gearset pipeline: name,pipeline_id,environment_id
+#   name            label used in the GCS file name (e.g. CU, WU_L1, B2B)
+#   pipeline_id     Gearset pipeline ID -> lead time for changes   (leave empty to skip)
+#   environment_id  Gearset environment ID -> change failure rate and time to restore
+#                   (leave empty to skip)
+# Deployment frequency is account-wide and runs once per run, so it needs no line.
+# Lines starting with # are ignored. Replace the placeholders and remove the # to enable.
+AUC_PARTIAL,aa965641-b77b-4564-b49e-da72ff084d76,2c1b946b-2da2-4905-90eb-be937481124b
+B2B,1b54bc78-06d3-4948-897c-af8103bb0371,853e7ce0-2178-42d4-9e80-f87ac219d0bf
+CU,67655e63-30f9-46a8-9bba-7021800d7044,4831390b-ce22-4caf-9e86-16899936140e
+L3_DEPLOY,049ef8ad-996a-4c7a-9bea-268e87dcc5b2,237d5540-4161-42aa-ae6d-3dc63af33a2c
+ROSS_PIPELINE,356b6498-1356-4b1b-a711-81b0f7f9d914,f7fac71c-f378-4d8d-968b-ac85f8e58f41
+TEMPO_DEPLOY,12c598ba-ae56-4fdd-bc24-45e74035f971,c8214ce9-ac5d-4691-8061-d8cca4b5cf10
+WU_L1,3eb3489d-075f-4691-99e4-919f48046f35,77eb011a-efa3-4c09-91f9-5e1c65b05c2c
+SPE,cf12413e-37ea-4c91-8236-078523333e96,8f9580b4-ea76-4a2f-a06e-cb0b69b45840
