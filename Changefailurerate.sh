@@ -71,11 +71,24 @@ cleanup() {
 trap cleanup EXIT
 
 echo "Calling Gearset API: ${METRICS_NAME} for ${PIPELINE_NAME}${ENV_ID:+ (environment ${ENV_ID})}${PIPELINE_ID:+ (pipeline ${PIPELINE_ID})} (${START_TIME} -> ${END_TIME})..."
-if ! curl -s -f -G "$API_URL" "${QUERY[@]}" \
+CURL_RC=0
+HTTP_CODE="$(curl -s -G "$API_URL" "${QUERY[@]}" \
   --max-time "$CURL_MAX_TIME" \
   -H "accept: application/json" \
-  -o "$OUTPUT_FILE"; then
-  echo "Error: API call failed for ${PIPELINE_NAME} (${METRICS_NAME})." >&2
+  -o "$OUTPUT_FILE" -w '%{http_code}')" || CURL_RC=$?
+if (( CURL_RC != 0 )); then
+  case "$CURL_RC" in
+    6|7) HINT="cannot connect - is the API running and reachable at ${API_URL%/api/*}?" ;;
+    28)  HINT="timed out after ${CURL_MAX_TIME}s - Gearset was still building the report" ;;
+    *)   HINT="see 'man curl' exit codes" ;;
+  esac
+  echo "Error: API call failed for ${PIPELINE_NAME} (${METRICS_NAME}): curl exit ${CURL_RC}, ${HINT}" >&2
+  echo "  URL: ${API_URL}" >&2
+  exit 1
+fi
+if [[ "$HTTP_CODE" != 2* ]]; then
+  echo "Error: API call failed for ${PIPELINE_NAME} (${METRICS_NAME}): HTTP ${HTTP_CODE} from ${API_URL}" >&2
+  echo "  Response: $(head -c 1500 "$OUTPUT_FILE" 2>/dev/null)" >&2
   exit 1
 fi
 
