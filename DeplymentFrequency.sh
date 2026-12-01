@@ -118,8 +118,8 @@ records
     pipeline_name:          $name,
     gearset_environment_id: ($env_id | nn),
     gearset_pipeline_id:    ($pipeline_id | nn),
-    time_range_start:       $start,
-    time_range_end:         $end,
+    time_range_start:       $range_start,
+    time_range_end:         $range_end,
     extracted_at:           $now
   } + $r
 '
@@ -127,7 +127,7 @@ records
 if ! jq -c \
   --arg metric "$METRICS_NAME" --arg name "$PIPELINE_NAME" \
   --arg env_id "$ENV_ID" --arg pipeline_id "$PIPELINE_ID" \
-  --arg start "$START_TIME" --arg end "$END_TIME" \
+  --arg range_start "$START_TIME" --arg range_end "$END_TIME" \
   --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   "$JQ_RECORDS" "$OUTPUT_FILE" > "$FINAL_FILE"; then
   echo "Error: failed to convert the response to NDJSON." >&2
